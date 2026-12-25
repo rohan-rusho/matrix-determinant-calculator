@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Determinant Calculator - Free Online Tool</title>
+<meta name="description" content="Calculate the determinant of a 2 by 2 or 3 by 3 matrix.">
+<style>*{box-sizing:border-box}body{font-family:'Trebuchet MS',Verdana,sans-serif;background:#fff7ed;color:#431407;margin:0;line-height:1.5;color-scheme:light}header{background:linear-gradient(135deg,#ea580c,#dc2626);color:#ffffff;text-align:center;padding:36px 16px 28px;}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}main{max-width:640px;margin:0 auto;padding:16px}.card{background:#ffffff;border:1px solid #fed7aa;border-radius:16px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}.card h2{margin-top:0;font-size:20px}label{display:block;font-weight:600;margin:14px 0 4px}input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:10px;border:1px solid #fdba74;border-radius:12px;font-size:16px;background:#ffffff;color:#431407}textarea{min-height:120px;resize:vertical}button{background:#ea580c;color:#ffffff;border:none;padding:12px 20px;border-radius:12px;font-size:16px;cursor:pointer;width:100%;margin-top:16px}button:hover{background:#c2410c}button.secondary{background:#a8a29e;margin-top:8px}.result{margin-top:16px;background:#ffedd5;border-left:4px solid #ea580c;padding:12px 16px;border-radius:12px}.result .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.result .row b{text-align:right}.output{white-space:pre-wrap;word-break:break-word;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;margin-top:12px;min-height:48px}.muted{color:#9a3412;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border:1px solid #fed7aa;padding:6px 8px;text-align:left}th{background:#ffedd5}.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid9 button{margin-top:0}.big{font-size:28px;text-align:center;padding:16px 0}footer{text-align:center;color:#9a3412;font-size:14px;padding:24px 16px 32px}.swatch{height:60px;border-radius:12px;border:1px solid #fed7aa;margin-top:12px}.pill{display:inline-block;background:#ffedd5;color:#9a3412;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}</style>
+</head>
+<body>
+<header><h1>Matrix Determinant Calculator</h1><p>Calculate the determinant of a 2 by 2 or 3 by 3 matrix.</p></header>
+<main>
+<div class="card">
+<label for="in_a">a11</label><input type="number" id="in_a" value="1" step="any">
+<label for="in_b">a12</label><input type="number" id="in_b" value="2" step="any">
+<label for="in_c">a13</label><input type="number" id="in_c" value="3" step="any">
+<label for="in_d">a21</label><input type="number" id="in_d" value="0" step="any">
+<label for="in_e">a22</label><input type="number" id="in_e" value="1" step="any">
+<label for="in_f">a23</label><input type="number" id="in_f" value="4" step="any">
+<label for="in_g">a31</label><input type="number" id="in_g" value="5" step="any">
+<label for="in_h">a32</label><input type="number" id="in_h" value="6" step="any">
+<label for="in_i">a33</label><input type="number" id="in_i" value="0" step="any">
+<button id="goBtn" type="button">Calculate</button>
+<div id="output" class="output">Result will appear here.</div>
+</div>
+<div class="card"><h2>About this tool</h2><p>Calculate the determinant of a 2 by 2 or 3 by 3 matrix.</p><p class="muted">Free tool. Works offline in your browser. No sign-up needed.</p></div>
+</main>
+<footer><p>Matrix Determinant Calculator - Built with plain HTML, CSS and JavaScript.</p></footer>
+<script>
+var transform = function (v) { var det = v.a * (v.e * v.i - v.f * v.h) - v.b * (v.d * v.i - v.f * v.g) + v.c * (v.d * v.h - v.e * v.g); return 'Determinant: ' + Math.round(det * 10000) / 10000; };
+function run(){
+  var v = {};
+  v.a = document.getElementById('in_a').value;
+  v.b = document.getElementById('in_b').value;
+  v.c = document.getElementById('in_c').value;
+  v.d = document.getElementById('in_d').value;
+  v.e = document.getElementById('in_e').value;
+  v.f = document.getElementById('in_f').value;
+  v.g = document.getElementById('in_g').value;
+  v.h = document.getElementById('in_h').value;
+  v.i = document.getElementById('in_i').value;
+  v.a = parseFloat(v.a); if (isNaN(v.a)) v.a = 0;
+  v.b = parseFloat(v.b); if (isNaN(v.b)) v.b = 0;
+  v.c = parseFloat(v.c); if (isNaN(v.c)) v.c = 0;
+  v.d = parseFloat(v.d); if (isNaN(v.d)) v.d = 0;
+  v.e = parseFloat(v.e); if (isNaN(v.e)) v.e = 0;
+  v.f = parseFloat(v.f); if (isNaN(v.f)) v.f = 0;
+  v.g = parseFloat(v.g); if (isNaN(v.g)) v.g = 0;
+  v.h = parseFloat(v.h); if (isNaN(v.h)) v.h = 0;
+  v.i = parseFloat(v.i); if (isNaN(v.i)) v.i = 0;
+  
+  document.getElementById('output').textContent = transform(v);
+}
+document.getElementById('goBtn').addEventListener('click', run);
+globalThis.__tool = { kind: 'math', subtype: "matrix-det", transform: transform, defaults: {"a":1,"b":2,"c":3,"d":0,"e":1,"f":4,"g":5,"h":6,"i":0} };
+</script>
+</body>
+</html>
